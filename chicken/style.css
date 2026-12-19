@@ -1,0 +1,53 @@
+:root {
+            --couleur-primaire: #FF69B4;
+            --couleur-secondaire: rgba(0, 255, 255, 0.7);
+            --couleur-texte: white;
+            --couleur-fond: black;
+        }
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--couleur-fond);
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        }
+
+        #pouleImage {
+            width: 100vw;
+            height: 100vh;
+            object-fit: contain;
+            cursor: pointer;
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        
+        #pouleImage.active {
+            opacity: 1;
+        }
+
+        #boutonLancer {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 20px 40px;
+            font-size: 2em;
+            background-color: var(--couleur-primaire);
+            color: var(--couleur-texte);
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 0 20px var(--couleur-secondaire);
+            transition: transform 0.2s ease-in-out, background-color 0.3s;
+        }
+
+        #boutonLancer:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            background-color: #FF1493;
+        }

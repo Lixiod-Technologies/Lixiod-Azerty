@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8">
+  <meta property="og:title" content="Lixiod Cat" />
+  <meta property="og:description" content="Hum.. Miaou ?" />
+  <meta property="og:image" content="https://azerty.lixiod.fr.eu.org/cat/logo.png" />
+  <meta property="og:url" content="https://azerty.lixiod.fr.eu.org/cat/" />
+  <meta property="og:type" content="website" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lixiod Cat</title>
+  <link rel="icon" href="logo.png" type="image/png">
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+    }
+
+    #catImage {
+      max-width: 90vw;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <img id="catImage" src="" alt="Lo potit minou">
+
+  <script>
+    function loadRandomCat() {
+      fetch('https://api.thecatapi.com/v1/images/search')
+        .then(response => response.json())
+        .then(data => {
+          document.getElementById('catImage').src = data[0].url;
+        })
+        .catch(err => console.error(err));
+    }
+
+    loadRandomCat();
+  </script>
+</body>
+</html>

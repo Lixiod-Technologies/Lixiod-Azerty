@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Page Non Trouvée</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #f0f0f0;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 5em;
+      margin: 0;
+      color: #333;
+      text-align: center;
+    }
+
+    p {
+      font-size: 1.5em;
+      margin: 10px 0 40px 0;
+      color: #555;
+    }
+
+    #chat {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      background: url('chat.png') no-repeat center/contain;
+      animation: moveCat 12s linear infinite, spinCat 6s linear infinite;
+    }
+
+    @keyframes moveCat {
+      0% { left: -100px; }
+      50% { left: calc(100% - 100px); }
+      100% { left: -100px; }
+    }
+
+    @keyframes spinCat {
+      0% { transform: rotate(0deg); }
+      50% { transform: rotate(360deg); }
+      100% { transform: rotate(720deg); }
+    }
+  </style>
+</head>
+<body>
+  <h1>404</h1>
+  <p>Oups ! Cette page n'existe pas.</p>
+  <div id="chat"></div>
+</body>
+</html>
